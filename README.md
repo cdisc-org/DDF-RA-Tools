@@ -6,6 +6,31 @@ This repository is used to contain code for tools used to create, manage, check,
 
 The main purpose of DDF-RA Tools is to contain code for tools for the management and use of USDM artefacts within the DDF-RA project, including the automated creation of USDM deliverables.
 
+## Outputs
+
+Run `python main.py` from the repository root. It reads the UML model (`USDM_UML.xmi`), the Controlled Terminology workbook (`USDM_CT.xlsx`) and the OpenAPI schema (`USDM_API.json`) from `resources/currRelease/` and `resources/prevRelease/`, then writes the following files to the repository root. File names are set in `ddf_ra_tools/config/__init__.py`.
+
+### Release-to-release comparisons
+
+Produced by `DeltaReport` (`ddf_ra_tools/reports/delta.py`). Each file compares one artefact in the current release with the same artefact in the previous release, listing classes and properties that were added, removed or changed. Changed items show the attribute with its old and new values.
+
+| File | Compares |
+|---|---|
+| `UML_DELTA.csv` | The UML model |
+| `API_DELTA.csv` | The OpenAPI schema |
+| `CT_DELTA.csv` | The Controlled Terminology |
+
+### Outputs from the merged model
+
+The UML, API and CT of the current release are merged into one model, and these reports are built from it:
+
+| File | Report | Contents |
+|---|---|---|
+| `dataStructure.yml` | `DataStructureReport` | A YAML description of every class: NCI C-code, preferred term, definition, abstract/concrete, superclasses and subclasses, and each attribute's types (`$ref`s), cardinality, relationship type and inheritance. |
+| `dataDictionary.MD` | `DataDictionaryReport` | A Markdown data dictionary with one table per class, listing each attribute's data type, NCI code, cardinality, preferred term and definition. |
+| `alignment.csv` | `AlignmentReport` | Mismatches between the UML, API and CT, such as missing classes or attributes and differences in data type, cardinality, CT role or inheritance. Items configured as API-only are left out. |
+| `CORE Test Data Template.xlsx` | `TestDataTemplateReport` | An Excel workbook for writing CORE conformance-rule test data, with a `Datasets` index sheet and one sheet per USDM class. Abstract types are replaced by their concrete subclasses. |
+
 ## Contribution
 
 Contribution is very welcome. When you contribute to this repository you are doing so under the below licenses. Please checkout [Contribution](CONTRIBUTING.md) for additional information. All contributions must adhere to the following [Code of Conduct](CODE_OF_CONDUCT.md).
