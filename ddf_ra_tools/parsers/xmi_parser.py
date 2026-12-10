@@ -24,9 +24,7 @@ class XMIParser:
             clsName = clsNode["name"]
             clsDef = UMLClass(
                 obj_name=clsName,
-                isAbstract=bool(clsNode["isAbstract"])
-                if clsNode.has_attr("isAbstract")
-                else False,
+                isAbstract=self._is_abstract(clsNode),
                 superClasses=[],
                 subClasses=[],
                 properties={},
@@ -110,6 +108,11 @@ class XMIParser:
                     inheritedFrom=inheritedFrom,
                     modelRepresentation="Relationship",
                 )
+
+    @staticmethod
+    def _is_abstract(clsNode: Tag) -> bool:
+        # XML attribute values are strings, so bool("false") would be True
+        return str(clsNode.get("isAbstract", "false")).lower() == "true"
 
     def _get_class_node_by_id(self, clsId: str) -> Tag:
         return self.xmi.find(
