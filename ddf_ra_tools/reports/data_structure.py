@@ -96,7 +96,7 @@ class DataStructureReport(yaml.YAMLObject):
                 else None,
                 attributes={
                     prpDef.apiProperty.obj_name: DataStructurePropertyRecord(
-                        types=[get_type_ref(t) for t in prpDef.types],
+                        types=[get_type_ref(t) for t in sorted(prpDef.types)],
                         defNciCode=prpDef.ctProperty.defNciCode
                         if prpDef.ctProperty
                         else None,
@@ -124,7 +124,7 @@ class DataStructureReport(yaml.YAMLObject):
                 or clsDef.umlClass.isAbstract is False
                 else {
                     prpDef.apiProperty.obj_name: DataStructurePropertyRecord(
-                        types=[get_type_ref(t) for t in prpDef.types],
+                        types=[get_type_ref(t) for t in sorted(prpDef.types)],
                         defNciCode=prpDef.ctProperty.defNciCode
                         if prpDef.ctProperty
                         else None,

@@ -25,4 +25,7 @@ def add_sub_classes(class_dict: Union[UMLClassDict, CTClassDict]):
 
 
 def format_value(value):
-    return ", ".join(value) if type(value) in [set, list] else value
+    # Sets are sorted so that output does not depend on hash order
+    if isinstance(value, set):
+        return ", ".join(sorted(value))
+    return ", ".join(value) if isinstance(value, list) else value
