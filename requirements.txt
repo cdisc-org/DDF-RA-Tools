@@ -11,4 +11,4 @@ PyYAML==6.0.2
 soupsieve==4.1.4
 typeguard==4.4.2
 typing_extensions==4.12.2
-XlsxWriter==3.2.3
+XlsxWriter==3.2.9
