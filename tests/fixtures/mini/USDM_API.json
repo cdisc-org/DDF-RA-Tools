@@ -1,0 +1,161 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Miniature USDM API schema for DDF-RA-Tools tests",
+    "version": "9.9.9"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "Study-Output": {
+        "title": "Study",
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "title": "Id"},
+          "extensionAttributes": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/ExtensionAttribute-Output"},
+            "default": [],
+            "title": "Extensionattributes"
+          },
+          "name": {"type": "string", "minLength": 1, "title": "Name"},
+          "description": {
+            "anyOf": [{"type": "string"}, {"type": "null"}],
+            "title": "Description"
+          },
+          "versions": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/StudyVersion-Output"},
+            "default": [],
+            "title": "Versions"
+          },
+          "instanceType": {"const": "Study", "title": "Instancetype"}
+        },
+        "required": ["id", "name", "instanceType"]
+      },
+      "ExtensionAttribute-Output": {
+        "title": "ExtensionAttribute",
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "title": "Id"},
+          "url": {"type": "string", "minLength": 1, "title": "Url"},
+          "instanceType": {"const": "ExtensionAttribute", "title": "Instancetype"}
+        },
+        "required": ["id", "url", "instanceType"]
+      },
+      "StudyVersion-Output": {
+        "title": "StudyVersion",
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "title": "Id"},
+          "extensionAttributes": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/ExtensionAttribute-Output"},
+            "default": [],
+            "title": "Extensionattributes"
+          },
+          "versionIdentifier": {"type": "string", "minLength": 1, "title": "Versionidentifier"},
+          "timelines": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/ScheduleTimeline-Output"},
+            "default": [],
+            "title": "Timelines"
+          },
+          "instanceType": {"const": "StudyVersion", "title": "Instancetype"}
+        },
+        "required": ["id", "versionIdentifier", "instanceType"]
+      },
+      "ScheduleTimeline-Output": {
+        "title": "ScheduleTimeline",
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "title": "Id"},
+          "extensionAttributes": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/ExtensionAttribute-Output"},
+            "default": [],
+            "title": "Extensionattributes"
+          },
+          "name": {"type": "string", "minLength": 1, "title": "Name"},
+          "instances": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {"$ref": "#/components/schemas/ScheduledActivityInstance-Output"},
+                {"$ref": "#/components/schemas/ScheduledDecisionInstance-Output"}
+              ]
+            },
+            "default": [],
+            "title": "Instances"
+          },
+          "entryId": {"type": "string", "minLength": 1, "title": "Entryid"},
+          "instanceType": {"const": "ScheduleTimeline", "title": "Instancetype"}
+        },
+        "required": ["id", "name", "entryId", "instanceType"]
+      },
+      "ScheduledActivityInstance-Output": {
+        "title": "ScheduledActivityInstance",
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "title": "Id"},
+          "extensionAttributes": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/ExtensionAttribute-Output"},
+            "default": [],
+            "title": "Extensionattributes"
+          },
+          "name": {"type": "string", "minLength": 1, "title": "Name"},
+          "defaultConditionId": {
+            "anyOf": [{"type": "string"}, {"type": "null"}],
+            "title": "Defaultconditionid"
+          },
+          "weight": {
+            "anyOf": [{"type": "number"}, {"type": "null"}],
+            "title": "Weight"
+          },
+          "isOptional": {"type": "boolean", "title": "Isoptional"},
+          "instanceType": {"const": "ScheduledActivityInstance", "title": "Instancetype"}
+        },
+        "required": ["id", "name", "isOptional", "instanceType"]
+      },
+      "ScheduledDecisionInstance-Output": {
+        "title": "ScheduledDecisionInstance",
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "title": "Id"},
+          "extensionAttributes": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/ExtensionAttribute-Output"},
+            "default": [],
+            "title": "Extensionattributes"
+          },
+          "name": {"type": "string", "minLength": 1, "title": "Name"},
+          "defaultConditionId": {
+            "anyOf": [{"type": "string"}, {"type": "null"}],
+            "title": "Defaultconditionid"
+          },
+          "decisionDate": {
+            "anyOf": [{"type": "string", "format": "date"}, {"type": "null"}],
+            "title": "Decisiondate"
+          },
+          "categoryIds": {
+            "type": "array",
+            "items": {"type": "string"},
+            "default": [],
+            "title": "Categoryids"
+          },
+          "instanceType": {"const": "ScheduledDecisionInstance", "title": "Instancetype"}
+        },
+        "required": ["id", "name", "instanceType"]
+      },
+      "Unreachable-Output": {
+        "title": "Unreachable",
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "title": "Id"}
+        },
+        "required": ["id"]
+      }
+    }
+  }
+}
