@@ -9,6 +9,24 @@ File/Path | Content
 README.md | general project overview information
 images | store any images referenced by other files
 documents | store any files like documents, minutes, poster, presentations, papers etc. here (using repositories license)
+ddf_ra_tools | the Python package: parsers, model and reports
+tests | the pytest test suite and its test data (`tests/fixtures`)
+.github/workflows | GitHub Actions workflows, including the test runs
+
+## Running the tests
+
+Every pull request must pass the test suite on Python 3.11, 3.12, 3.13 and 3.14. GitHub Actions runs it when a pull request is opened or updated, and on every push to `main`. To run it locally:
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+- Add or update tests with every code change. `pytest` fails if coverage of `ddf_ra_tools` drops below 90%.
+- Write report outputs to pytest's `tmp_path`, never to the repository root.
+- If a change is meant to alter `main.py`'s outputs, run `pytest tests/integration --update-golden` and commit the updated files in `tests/fixtures/expected/` with the change, so reviewers can see the difference.
+- Record a known, unfixed bug as a test marked `@pytest.mark.xfail(strict=True, reason="Issue #N: ...")`.
+- Format code with [Black](https://black.readthedocs.io/) using a 79-character line length.
 
 ## License
 
