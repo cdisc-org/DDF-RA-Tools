@@ -102,9 +102,8 @@ def test_inherited_from(lines):
 @pytest.mark.xfail(
     strict=True,
     reason=(
-        "Inherited From is blank for inherited properties without a CT row "
-        "(such as id): in DataDictionaryReport, 'uml or ct if ct else None' "
-        "evaluates as '(uml or ct) if ct else None'."
+        "Issue #15: Inherited From is blank for inherited properties "
+        "without a CT row (such as id)."
     ),
 )
 def test_inherited_from_without_ct_row(lines):
