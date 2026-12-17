@@ -1,5 +1,8 @@
 # DDF-RA Tools 
 
+[![Tests](https://github.com/cdisc-org/DDF-RA-Tools/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/cdisc-org/DDF-RA-Tools/actions/workflows/tests.yml)
+![Python 3.11 | 3.12 | 3.13 | 3.14](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)
+
 This repository is used to contain code for tools used to create, manage, check, collate and utilize USDM artefacts for the DDF-RA project. It is meant to allow anyone working with the results and discussions to allow flexible collaboration and follow up projects.
 
 ## Description
@@ -30,6 +33,32 @@ The UML, API and CT of the current release are merged into one model, and these 
 | `dataDictionary.MD` | `DataDictionaryReport` | A Markdown data dictionary with one table per class, listing each attribute's data type, NCI code, cardinality, preferred term and definition. |
 | `alignment.csv` | `AlignmentReport` | Mismatches between the UML, API and CT, such as missing classes or attributes and differences in data type, cardinality, CT role or inheritance. Items configured as API-only are left out. |
 | `CORE Test Data Template.xlsx` | `TestDataTemplateReport` | An Excel workbook for writing CORE conformance-rule test data, with a `Datasets` index sheet and one sheet per USDM class. Abstract types are replaced by their concrete subclasses. |
+
+## Running the tests
+
+The test suite needs Python 3.11 or later and no network access:
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+`pytest` also measures coverage of `ddf_ra_tools` and fails if it drops below 90%. The tests run on Python 3.11, 3.12, 3.13 and 3.14 in GitHub Actions for every pull request and every push to `main`.
+
+| Folder | Contents |
+|---|---|
+| `tests/unit/` | Parsers, model classes and utilities, using a small hand-written model in `tests/fixtures/mini/` |
+| `tests/reports/` | Each report, using the same small model |
+| `tests/integration/` | Runs `main.py` against real USDM releases (v4.0.0 compared with v3.12.0, in `tests/fixtures/release/`) and compares every output with `tests/fixtures/expected/` |
+
+If a change is meant to alter the outputs, regenerate the expected files and review the diff:
+
+```bash
+pytest tests/integration --update-golden
+git diff tests/fixtures/expected
+```
+
+Known open bugs are recorded as tests marked `xfail(strict=True)`. When the bug is fixed, the test starts to pass, which fails the run as a reminder to remove the marker.
 
 ## Contribution
 

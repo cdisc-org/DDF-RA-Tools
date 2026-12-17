@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Hand-written miniature of an Enterprise Architect XMI export of the USDM
+  model, used by the unit and report tests. It keeps only the elements and
+  attributes that XMIParser reads, laid out as EA writes them:
+
+  - uml:Class packagedElements with ownedAttribute and generalization children
+  - an <attribute> extension element per ownedAttribute holding its type and
+    bounds
+  - <connector> extension elements for relationships
+  - the model version on the "USDM" Logical diagram's <project> element
+
+  Model:
+    Study                       versions -> StudyVersion [0..*]
+    StudyVersion                timelines -> ScheduleTimeline [0..*]
+    ScheduleTimeline            instances -> ScheduledInstance [0..*]
+                                entry -> ScheduledInstance [1]
+    ScheduledInstance           (abstract)
+                                defaultCondition -> ScheduledInstance [0..1]
+    ScheduledActivityInstance   specializes ScheduledInstance
+    ScheduledDecisionInstance   specializes ScheduledInstance
+                                categories -> ScheduledActivityInstance [0..*]
+-->
+<xmi:XMI xmlns:uml="http://www.omg.org/spec/UML/20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
+  <uml:Model xmi:type="uml:Model" name="EA_Model">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_USDM" name="USDM">
+      <packagedElement xmi:type="uml:Class" xmi:id="C_Study" name="Study">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Study_id" name="id"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Study_name" name="name"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Study_description" name="description"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_StudyVersion" name="StudyVersion">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_StudyVersion_id" name="id"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_StudyVersion_versionIdentifier" name="versionIdentifier"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_ScheduleTimeline" name="ScheduleTimeline">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_ScheduleTimeline_id" name="id"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_ScheduleTimeline_name" name="name"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_ScheduledInstance" name="ScheduledInstance" isAbstract="true">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_ScheduledInstance_id" name="id"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_ScheduledInstance_name" name="name"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_ScheduledActivityInstance" name="ScheduledActivityInstance">
+        <generalization xmi:type="uml:Generalization" xmi:id="G_SAI" general="C_ScheduledInstance"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_SAI_weight" name="weight"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_SAI_isOptional" name="isOptional"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_ScheduledDecisionInstance" name="ScheduledDecisionInstance">
+        <generalization xmi:type="uml:Generalization" xmi:id="G_SDI" general="C_ScheduledInstance"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_SDI_decisionDate" name="decisionDate"/>
+      </packagedElement>
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <elements>
+      <element xmi:idref="C_Study" xmi:type="uml:Class" name="Study">
+        <attributes>
+          <attribute xmi:idref="A_Study_id" name="id"><properties type="String"/><bounds lower="1" upper="1"/></attribute>
+          <attribute xmi:idref="A_Study_name" name="name"><properties type="String"/><bounds lower="1" upper="1"/></attribute>
+          <attribute xmi:idref="A_Study_description" name="description"><properties type="String"/><bounds lower="0" upper="1"/></attribute>
+        </attributes>
+      </element>
+      <element xmi:idref="C_StudyVersion" xmi:type="uml:Class" name="StudyVersion">
+        <attributes>
+          <attribute xmi:idref="A_StudyVersion_id" name="id"><properties type="String"/><bounds lower="1" upper="1"/></attribute>
+          <attribute xmi:idref="A_StudyVersion_versionIdentifier" name="versionIdentifier"><properties type="String"/><bounds lower="1" upper="1"/></attribute>
+        </attributes>
+      </element>
+      <element xmi:idref="C_ScheduleTimeline" xmi:type="uml:Class" name="ScheduleTimeline">
+        <attributes>
+          <attribute xmi:idref="A_ScheduleTimeline_id" name="id"><properties type="String"/><bounds lower="1" upper="1"/></attribute>
+          <attribute xmi:idref="A_ScheduleTimeline_name" name="name"><properties type="String"/><bounds lower="1" upper="1"/></attribute>
+        </attributes>
+      </element>
+      <element xmi:idref="C_ScheduledInstance" xmi:type="uml:Class" name="ScheduledInstance">
+        <attributes>
+          <attribute xmi:idref="A_ScheduledInstance_id" name="id"><properties type="String"/><bounds lower="1" upper="1"/></attribute>
+          <attribute xmi:idref="A_ScheduledInstance_name" name="name"><properties type="String"/><bounds lower="1" upper="1"/></attribute>
+        </attributes>
+      </element>
+      <element xmi:idref="C_ScheduledActivityInstance" xmi:type="uml:Class" name="ScheduledActivityInstance">
+        <attributes>
+          <attribute xmi:idref="A_SAI_weight" name="weight"><properties type="Float"/><bounds lower="0" upper="1"/></attribute>
+          <attribute xmi:idref="A_SAI_isOptional" name="isOptional"><properties type="Boolean"/><bounds lower="1" upper="1"/></attribute>
+        </attributes>
+      </element>
+      <element xmi:idref="C_ScheduledDecisionInstance" xmi:type="uml:Class" name="ScheduledDecisionInstance">
+        <attributes>
+          <attribute xmi:idref="A_SDI_decisionDate" name="decisionDate"><properties type="Date"/><bounds lower="0" upper="1"/></attribute>
+        </attributes>
+      </element>
+    </elements>
+    <connectors>
+      <connector xmi:idref="R_versions" name="versions">
+        <source xmi:idref="C_Study"><type multiplicity="1"/></source>
+        <target xmi:idref="C_StudyVersion"><type multiplicity="0..*"/></target>
+      </connector>
+      <connector xmi:idref="R_timelines" name="timelines">
+        <source xmi:idref="C_StudyVersion"><type multiplicity="1"/></source>
+        <target xmi:idref="C_ScheduleTimeline"><type multiplicity="0..*"/></target>
+      </connector>
+      <connector xmi:idref="R_instances" name="instances">
+        <source xmi:idref="C_ScheduleTimeline"><type multiplicity="1"/></source>
+        <target xmi:idref="C_ScheduledInstance"><type multiplicity="0..*"/></target>
+      </connector>
+      <connector xmi:idref="R_entry" name="entry">
+        <source xmi:idref="C_ScheduleTimeline"><type multiplicity="0..*"/></source>
+        <target xmi:idref="C_ScheduledInstance"><type multiplicity="1"/></target>
+      </connector>
+      <connector xmi:idref="R_defaultCondition" name="defaultCondition">
+        <source xmi:idref="C_ScheduledInstance"><type multiplicity="0..*"/></source>
+        <target xmi:idref="C_ScheduledInstance"><type multiplicity="0..1"/></target>
+      </connector>
+      <connector xmi:idref="R_categories" name="categories">
+        <source xmi:idref="C_ScheduledDecisionInstance"><type multiplicity="0..*"/></source>
+        <target xmi:idref="C_ScheduledActivityInstance"><type multiplicity="0..*"/></target>
+      </connector>
+      <!-- Unnamed connectors (such as generalizations) are not relationships -->
+      <connector xmi:idref="R_generalization" xmi:type="uml:Generalization">
+        <source xmi:idref="C_ScheduledActivityInstance"><type/></source>
+        <target xmi:idref="C_ScheduledInstance"><type/></target>
+      </connector>
+    </connectors>
+    <diagrams>
+      <diagram xmi:id="D_Other">
+        <properties name="Overview" type="Logical"/>
+        <project author="test" version="0.0.0"/>
+      </diagram>
+      <diagram xmi:id="D_USDM">
+        <properties name="USDM" type="Logical"/>
+        <project author="test" version="9.9.9"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

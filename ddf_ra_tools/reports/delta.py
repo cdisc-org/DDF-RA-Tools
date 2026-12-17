@@ -78,9 +78,14 @@ class DeltaReport:
         itype: str = "Name",
     ):
         dtype = dtype or self.get_dict_type(d1 or d2)
-        d1_keys = set(d1.keys())
-        d2_keys = set(d2.keys())
-        shared_keys = d1_keys.intersection(d2_keys)
+        # Iterate in a fixed order, not over sets (whose order depends on
+        # the per-run hash seed): classes and properties by name, and
+        # characteristics in dataclass field order.
+        d1_keys = sorted(d1) if itype == "Name" else list(d1)
+        d2_keys = sorted(d2) if itype == "Name" else list(d2)
+        added_keys = [k for k in d1_keys if k not in d2]
+        deleted_keys = [k for k in d2_keys if k not in d1]
+        shared_keys = [k for k in d1_keys if k in d2]
         changes = []
         if "obj_name" not in shared_keys:
             changes.extend(
@@ -94,7 +99,7 @@ class DeltaReport:
                             d1[k], d1[k].__class__(obj_name=k)
                         ),
                     }
-                    for k in d1_keys - d2_keys
+                    for k in added_keys
                 ]
             )
             changes.extend(
@@ -108,7 +113,7 @@ class DeltaReport:
                             d2[k].__class__(obj_name=k), d2[k]
                         ),
                     }
-                    for k in d2_keys - d1_keys
+                    for k in deleted_keys
                 ]
             )
         changes.extend(

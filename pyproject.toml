@@ -1,0 +1,23 @@
+# Tool configuration only: the project is not packaged.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The repo root makes ddf_ra_tools importable (the project is not
+# installed); tests/ makes the shared helpers module importable.
+pythonpath = [".", "tests"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--cov=ddf_ra_tools",
+    "--cov-report=term-missing",
+    "--cov-report=xml",
+    "--cov-fail-under=90",
+]
+xfail_strict = true
+markers = [
+    "slow: runs main.py end to end against the release test data",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["ddf_ra_tools"]
